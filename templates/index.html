@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Financial Expense Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Expense Tracker Dashboard</h1>
+    <canvas id="expenseChart"></canvas>
+
+    <script>
+        fetch('/api/monthly-summary/')
+            .then(response => response.json())
+            .then(data => {
+                const labels = data.map(item => item.month);
+                const totals = data.map(item => item.total);
+
+                new Chart(document.getElementById('expenseChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Monthly Expenses',
+                            data: totals
+                        }]
+                    }
+                });
+            });
+    </script>
+</body>
+</html>
